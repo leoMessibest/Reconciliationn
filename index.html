@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff1f2">
+<title>A Little Letter for Binaiy</title>
+<style>
+:root{--ink:#573b45;--rose:#d97991;--rose2:#f4b7c5;--cream:#fff9f5;--gold:#d9ad70}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:Georgia,"Noto Serif",serif;color:var(--ink);background:radial-gradient(circle at 15% 15%,#fff 0 2px,transparent 3px),linear-gradient(135deg,#fff7f2,#fce8ed 55%,#f8e5df);overflow-x:hidden}
+main{min-height:100vh;display:grid;place-items:center;padding:30px 16px;position:relative}
+.card{width:min(100%,620px);background:#fffaf7eF;border:1px solid #f4d8dc;border-radius:28px;padding:34px 26px 30px;text-align:center;box-shadow:0 22px 70px #9b53601c;position:relative;z-index:2}
+.eyebrow{font:600 11px/1.4 Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:#bd7185}
+h1{font-size:clamp(34px,8vw,54px);font-weight:500;margin:10px 0 8px}
+.subtitle{font:14px/1.7 Arial,sans-serif;color:#92747d;margin:0 auto 25px;max-width:420px}
+.envelope-wrap{height:190px;display:grid;place-items:center;margin:8px auto 20px;cursor:pointer}
+.envelope{width:220px;height:140px;position:relative;background:#e9a9b8;border-radius:8px;box-shadow:0 12px 25px #a65c7028;transition:transform .3s}
+.envelope:hover{transform:translateY(-5px)}
+.envelope:before{content:"";position:absolute;inset:0;background:#f5c5ce;clip-path:polygon(0 0,50% 58%,100% 0);transform-origin:top;transition:transform .7s;z-index:3}
+.envelope:after{content:"";position:absolute;inset:0;background:linear-gradient(145deg,#d9879c,#efb3c0);clip-path:polygon(0 100%,0 0,50% 56%,100% 0,100% 100%);border-radius:0 0 8px 8px}
+.seal{position:absolute;z-index:4;left:50%;top:50%;transform:translate(-50%,-20%);font-size:29px;transition:opacity .3s}
+.paper{position:absolute;z-index:2;left:12px;right:12px;bottom:10px;height:112px;background:#fffdf9;border-radius:5px;transition:transform .7s;box-shadow:0 2px 8px #75404a16}
+.envelope.open:before{transform:rotateX(180deg);z-index:1}
+.envelope.open .paper{transform:translateY(-75px)}
+.envelope.open .seal{opacity:0}
+.tap{font:13px Arial,sans-serif;color:#a06c7b}
+.letter{display:none;text-align:left;background:#fffdfb;border:1px solid #f2dfe0;border-radius:18px;padding:23px 22px;margin-top:20px;animation:rise .7s ease both}
+.letter.show{display:block}
+.letter h2{text-align:center;font-size:25px;font-weight:500;margin:0 0 17px}
+.lang{font:700 10px Arial,sans-serif;letter-spacing:2px;color:#c1788b;margin:17px 0 8px}
+.letter p{font-size:16px;line-height:1.9;margin:7px 0;color:#654d54}
+.letter .english{font-family:Arial,sans-serif;font-size:14px;line-height:1.85}
+.question{text-align:center;margin:22px 0 0;font-size:19px}
+button{border:0;border-radius:999px;padding:12px 20px;background:#d9859a;color:white;font:600 13px Arial,sans-serif;cursor:pointer;box-shadow:0 6px 16px #d9859a35;transition:.2s}
+button:hover{transform:translateY(-2px);background:#c96f87}
+.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:15px}
+button.secondary{background:#f3e4e5;color:#875c68;box-shadow:none}
+.note{font:12px/1.6 Arial,sans-serif;color:#a1868d;margin-top:20px}
+.float{position:fixed;bottom:-30px;z-index:1;pointer-events:none;animation:floatUp linear infinite;opacity:.6}
+@keyframes floatUp{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:430px){.card{padding:28px 17px}.letter{padding:20px 16px}.letter p{font-size:15px}}
+</style>
+</head>
+<body>
+<main>
+<section class="card">
+  <div class="eyebrow">A small note, from the heart</div>
+  <h1>For Binaiy</h1>
+  <p class="subtitle">There are a few things I wanted to say. Take your time and open this little letter. 🌷</p>
+  <div class="envelope-wrap" id="openArea" role="button" tabindex="0" aria-label="Open the letter">
+    <div class="envelope" id="envelope"><div class="paper"></div><div class="seal">✿</div></div>
+  </div>
+  <div class="tap" id="tapText">Tap the envelope to open your letter</div>
+  <article class="letter" id="letter">
+    <h2>A sincere apology 💌</h2>
+    <div class="lang">بە کوردی</div>
+    <p>بێنایی، دەمەوێت بە دڵەوە داوای لێبووردنت لێ بکەم. ئەگەر بە قسە یان ڕەفتارێکم دڵم خۆش نەکردبیت یان ئازارم دابیت، بەڕاستی ببورە. مەبەستم ئەوە نەبوو دڵت بشکێنم یان هەستت ناخۆش بکەم.</p>
+    <p>دەزانم تەنها بە قسە هەموو شتێک چارەسەر نابێت، بۆیە هەوڵ دەدەم لە کردارمدا ڕاستگۆیی و تێگەیشتن پیشان بدەم. هاوڕێیەتییەکەت بۆم گرنگە، و هیوادارم بتوانیت لێم تێبگەیت. سوپاس بۆ ئەوەی گوێم لێ دەگریت. 💗</p>
+    <div class="lang">IN ENGLISH</div>
+    <p class="english">Binaiy, I want to sincerely apologize. If anything I said or did hurt you or made you feel bad, I'm truly sorry. It was never my intention to upset you or make you feel unappreciated.</p>
+    <p class="english">I know words alone cannot fix everything, so I'll try to show my honesty and understanding through my actions. Your friendship means a lot to me, and I hope you can understand where I'm coming from. Thank you for taking the time to read this. 💗</p>
+    <div class="question">I hope we can make things better. 🌸</div>
+    <div class="actions">
+      <button id="thanks">I appreciate you</button>
+      <button class="secondary" id="close">Close letter</button>
+    </div>
+    <div class="note" id="response" aria-live="polite"></div>
+  </article>
+  <div class="note">Made with sincerity, just for you.</div>
+</section>
+</main>
+<script>
+const envelope=document.getElementById('envelope');
+const letter=document.getElementById('letter');
+const tap=document.getElementById('tapText');
+function openLetter(){envelope.classList.add('open');letter.classList.add('show');tap.textContent='A little message for you';}
+document.getElementById('openArea').addEventListener('click',openLetter);
+document.getElementById('openArea').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLetter();}});
+document.getElementById('close').addEventListener('click',()=>{letter.classList.remove('show');envelope.classList.remove('open');tap.textContent='Tap the envelope to open your letter';});
+document.getElementById('thanks').addEventListener('click',()=>{document.getElementById('response').textContent='سوپاس بۆ خوێندنەوەی نامەکەم. Thank you for reading my letter. 💗';});
+const symbols=['♡','✿','✧','♥'];
+for(let i=0;i<18;i++){const el=document.createElement('span');el.className='float';el.textContent=symbols[i%symbols.length];el.style.left=Math.random()*100+'vw';el.style.fontSize=(13+Math.random()*17)+'px';el.style.animationDuration=(9+Math.random()*10)+'s';el.style.animationDelay=(-Math.random()*15)+'s';el.style.color=i%2?'#d9859a':'#d5a66d';document.body.appendChild(el);}
+</script>
+</body>
+</html>
